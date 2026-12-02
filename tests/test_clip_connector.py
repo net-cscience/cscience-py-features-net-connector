@@ -6,7 +6,7 @@ from cscience.features.api.utils.measure_time import measure_time
 
 from cscience.features.net_connector.clip_connector.clip_connector import get_service_info, get_feature_info, \
     initialize_once, embed_text, embed_image
-
+from cscience.features.net_connector.clip_connector import clip_siglip_connector as siglip
 
 class ClipConnectorTest(unittest.TestCase):
 
@@ -34,6 +34,19 @@ class ClipConnectorTest(unittest.TestCase):
         info = get_service_info()
         self.assertTrue(isinstance(info, str))
 
+    def test_clip_and_siglip_use_separate_models(self):
+        """Initializing SigLIP keeps the default CLIP model available."""
+        query = "a photo of a dog"
+
+        self.assertEqual(len(embed_text(query)), 512)
+
+        siglip.initialize_once(overrides={
+            "model_name": "ViT-gopt-16-SigLIP2-384",
+            "pretrained": "webli",
+        })
+
+        self.assertEqual(len(siglip.embed_text(query)), 1536)
+        self.assertEqual(len(embed_text(query)), 512)
 
     def test_feature_info(self):
         info = get_feature_info()
