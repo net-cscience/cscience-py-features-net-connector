@@ -2,9 +2,9 @@
 from importlib import import_module
 import json
 import os
-import subprocess
 
 from . import batch
+from .gpu_environment import devices
 
 _MODULES = {
     "clip": ("clip_connector.clip_connector", "embed_image_batch"),
@@ -28,17 +28,7 @@ def _verify(torch, expected):
     if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
         raise RuntimeError("A GPU worker requires exactly one visible CUDA device")
     props = torch.cuda.get_device_properties(0)
-    uuid = getattr(props, "uuid", None)
-    if uuid is not None:
-        actual = str(uuid).lower().removeprefix("gpu-")
-        matches = actual == expected.lower().removeprefix("gpu-")
-    else:
-        lines = subprocess.check_output(["nvidia-smi", "--query-compute-apps=pid,gpu_uuid",
-                                         "--format=csv,noheader,nounits"], text=True, timeout=15)
-        ids = {row.split(",")[1].strip() for row in lines.splitlines()
-               if "," in row and row.split(",")[0].strip() == str(os.getpid())}
-        matches = ids == {expected}
-    if not matches:
+    if devices() != [expected]:
         raise RuntimeError(f"Cannot verify CUDA placement for worker {os.getpid()} on {expected}")
     return props.name
 
