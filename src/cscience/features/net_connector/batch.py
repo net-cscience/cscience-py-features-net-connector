@@ -41,7 +41,7 @@ def take(provider, encoded):
     if _pending is None:
         return None
     thread, owner, rows = _pending
-    if get_ident() != thread or owner != provider or not rows or rows[0][0] != sha256(encoded).digest():
+    if get_ident() != thread or owner != provider or not rows or rows[0][0] != sha256(bytes(encoded)).digest():
         raise RuntimeError("The requested image does not match the prepared batch")
     return rows.popleft()[1]
 

@@ -75,6 +75,8 @@ def initialize(profile_json):
         _predict(name, [jpeg] * size)
         torch.cuda.synchronize()
         _verify(torch, expected)
+        # Some backends rewrite the mask with the process-local ordinal.
+        os.environ["CUDA_VISIBLE_DEVICES"] = expected
         details[name] = dict(model=info.get("model_name"), batch=size, device=info["device"])
     return json.dumps(dict(uuid=expected, name=card, providers=details, torch=torch.__version__,
                            cuda=torch.version.cuda, peak_bytes=torch.cuda.max_memory_allocated()))
