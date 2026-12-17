@@ -7,6 +7,7 @@ from threading import Lock
 from typing import Any
 
 from PIL import Image
+from .. import batch, gpu_worker
 
 from cscience.features.api.config.config_mode import ConfigMode
 from cscience.features.yoloe import YoloeConfig, YoloeConnector
@@ -28,7 +29,7 @@ def initialize_once(config_path: str | Path | None = None, unified_config: bool 
         mode = ConfigMode.UNIFIED_CONFIG if unified_config else ConfigMode.CONFIG_PER_FEATURE
         path = directory / "configurations.json" if unified_config else directory
 
-    config = YoloeConfig.load_defaults(overrides=overrides, mode=mode, config_path=path)
+    config = YoloeConfig.load_defaults(overrides=gpu_worker.pinned(overrides), mode=mode, config_path=path)
     if use_file_config and config.config_path.is_dir():
         raise IsADirectoryError(config.config_path)
 
@@ -66,6 +67,9 @@ def _decode_image(encoded: bytes) -> Image.Image:
 
 def classify_image(encoded_image_bytes: bytes) -> str:
     """Return JSON with image dimensions and labelled boxes in original pixel coordinates."""
+    prepared = batch.take("yoloe", encoded_image_bytes)
+    if prepared is not None:
+        return prepared
     connector = _get_connector()
     with _decode_image(encoded_image_bytes) as image:
         return json.dumps(asdict(connector.classify(image)))
@@ -77,4 +81,4 @@ def classify_image_batch(encoded_images: list[bytes]) -> str:
     with ExitStack() as stack:
         images = [stack.enter_context(_decode_image(encoded)) for encoded in encoded_images]
         results = connector.classify_batch(images)
-        return json.dumps([asdict(results[i]) for i in range(len(images))])
+        return json.dumps([asdict(row) for row in batch.ordered(results, len(images))])

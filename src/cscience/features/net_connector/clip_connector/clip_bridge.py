@@ -6,6 +6,7 @@ from threading import Lock
 from typing import Any
 
 from PIL import Image
+from .. import batch, gpu_worker
 
 from cscience.features.api.config.config_mode import ConfigMode
 from cscience.features.clip import ClipConnector
@@ -29,7 +30,7 @@ class ClipBridge:
             overrides: dict[str, Any] | None = None,
     ) -> None:
         """Initialize the model from defaults and overrides. Repeated calls must use equivalent settings."""
-        values = {} if overrides is None else overrides
+        values = gpu_worker.pinned(overrides)
         if self._require_model and not {"model_name", "pretrained"} <= values.keys():
             raise ValueError(f"{self._namespace} requires model_name and pretrained.")
 
@@ -80,5 +81,17 @@ class ClipBridge:
 
     def embed_image(self, encoded_image_bytes: bytes) -> list[float]:
         """Decode an image and embed its RGB pixels with the active model."""
+        prepared = batch.take(self._namespace, encoded_image_bytes)
+        if prepared is not None:
+            return prepared
         with Image.open(io.BytesIO(encoded_image_bytes)) as source, source.convert("RGB") as rgb:
             return self._get_connector().image(rgb)
+
+    def embed_image_batch(self, inputs: list[bytes]) -> list[list[float]]:
+        if not inputs:
+            return []
+        with batch.decode(inputs) as images:
+            rows = batch.ordered(self._get_connector().image_batch(images), len(inputs))
+        if not rows[0] or any(len(row) != len(rows[0]) for row in rows):
+            raise ValueError("Inconsistent embedding dimensions")
+        return rows

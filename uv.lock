@@ -230,7 +230,7 @@ wheels = [
 [[package]]
 name = "cscience-feature-api"
 version = "0.1.0"
-source = { git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-api&branch=main#bff6eaae46d478d5214ad48ab66af933ade7e5e2" }
+source = { git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-api&branch=main-multi-gpu#54835bd9d94ff6f3784247b9f27442902f4420d6" }
 dependencies = [
     { name = "icontract" },
     { name = "pillow" },
@@ -240,7 +240,7 @@ dependencies = [
 [[package]]
 name = "cscience-feature-asr-whisper"
 version = "0.1.0"
-source = { git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-asr-whisper&branch=main#bff6eaae46d478d5214ad48ab66af933ade7e5e2" }
+source = { git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-asr-whisper&branch=main-multi-gpu#54835bd9d94ff6f3784247b9f27442902f4420d6" }
 dependencies = [
     { name = "cscience-feature-api" },
     { name = "librosa" },
@@ -254,7 +254,7 @@ dependencies = [
 [[package]]
 name = "cscience-feature-clip"
 version = "0.1.0"
-source = { git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-clip&branch=main#bff6eaae46d478d5214ad48ab66af933ade7e5e2" }
+source = { git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-clip&branch=main-multi-gpu#54835bd9d94ff6f3784247b9f27442902f4420d6" }
 dependencies = [
     { name = "cscience-feature-api" },
     { name = "numpy" },
@@ -270,7 +270,7 @@ dependencies = [
 [[package]]
 name = "cscience-feature-clip-spatial"
 version = "0.1.0"
-source = { git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-clip-spatial&branch=main#bff6eaae46d478d5214ad48ab66af933ade7e5e2" }
+source = { git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-clip-spatial&branch=main-multi-gpu#54835bd9d94ff6f3784247b9f27442902f4420d6" }
 dependencies = [
     { name = "cscience-feature-api" },
     { name = "icontract" },
@@ -288,7 +288,7 @@ dependencies = [
 [[package]]
 name = "cscience-feature-nsfw-image"
 version = "0.1.0"
-source = { git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-nsfw-image&branch=main#bff6eaae46d478d5214ad48ab66af933ade7e5e2" }
+source = { git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-nsfw-image&branch=main-multi-gpu#54835bd9d94ff6f3784247b9f27442902f4420d6" }
 dependencies = [
     { name = "cscience-feature-api" },
     { name = "pillow" },
@@ -302,7 +302,7 @@ dependencies = [
 [[package]]
 name = "cscience-feature-ocr-tesseract"
 version = "0.1.0"
-source = { git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-ocr-tesseract&branch=main#bff6eaae46d478d5214ad48ab66af933ade7e5e2" }
+source = { git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-ocr-tesseract&branch=main-multi-gpu#54835bd9d94ff6f3784247b9f27442902f4420d6" }
 dependencies = [
     { name = "cscience-feature-api" },
     { name = "pillow" },
@@ -312,7 +312,7 @@ dependencies = [
 [[package]]
 name = "cscience-feature-yoloe"
 version = "0.1.0"
-source = { git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-yoloe&branch=main#bff6eaae46d478d5214ad48ab66af933ade7e5e2" }
+source = { git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-yoloe&branch=main-multi-gpu#54835bd9d94ff6f3784247b9f27442902f4420d6" }
 dependencies = [
     { name = "clip" },
     { name = "cscience-feature-api" },
@@ -347,13 +347,13 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "cscience-feature-api", git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-api&branch=main" },
-    { name = "cscience-feature-asr-whisper", git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-asr-whisper&branch=main" },
-    { name = "cscience-feature-clip", git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-clip&branch=main" },
-    { name = "cscience-feature-clip-spatial", git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-clip-spatial&branch=main" },
-    { name = "cscience-feature-nsfw-image", git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-nsfw-image&branch=main" },
-    { name = "cscience-feature-ocr-tesseract", git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-ocr-tesseract&branch=main" },
-    { name = "cscience-feature-yoloe", git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-yoloe&branch=main" },
+    { name = "cscience-feature-api", git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-api&branch=main-multi-gpu" },
+    { name = "cscience-feature-asr-whisper", git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-asr-whisper&branch=main-multi-gpu" },
+    { name = "cscience-feature-clip", git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-clip&branch=main-multi-gpu" },
+    { name = "cscience-feature-clip-spatial", git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-clip-spatial&branch=main-multi-gpu" },
+    { name = "cscience-feature-nsfw-image", git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-nsfw-image&branch=main-multi-gpu" },
+    { name = "cscience-feature-ocr-tesseract", git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-ocr-tesseract&branch=main-multi-gpu" },
+    { name = "cscience-feature-yoloe", git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git?subdirectory=packages%2Fcscience-feature-yoloe&branch=main-multi-gpu" },
 ]
 
 [package.metadata.requires-dev]
