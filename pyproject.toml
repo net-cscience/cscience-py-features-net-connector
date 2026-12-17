@@ -23,42 +23,42 @@ torchvision = [
 
 [tool.uv.sources.cscience-feature-api]
 git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git"
-branch = "main"
+branch = "release/v0.3"
 subdirectory = "packages/cscience-feature-api"
 
 [tool.uv.sources.cscience-feature-api-maintanance]
 git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git"
-branch = "main"
+branch = "release/v0.3"
 subdirectory = "packages/cscience-feature-api-maintanance"
 
 [tool.uv.sources.cscience-feature-asr-whisper]
 git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git"
-branch = "main"
+branch = "release/v0.3"
 subdirectory = "packages/cscience-feature-asr-whisper"
 
 [tool.uv.sources.cscience-feature-clip]
 git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git"
-branch = "main"
+branch = "release/v0.3"
 subdirectory = "packages/cscience-feature-clip"
 
 [tool.uv.sources.cscience-feature-clip-spatial]
 git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git"
-branch = "main"
+branch = "release/v0.3"
 subdirectory = "packages/cscience-feature-clip-spatial"
 
 [tool.uv.sources.cscience-feature-nsfw-image]
 git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git"
-branch = "main"
+branch = "release/v0.3"
 subdirectory = "packages/cscience-feature-nsfw-image"
 
 [tool.uv.sources.cscience-feature-ocr-tesseract]
 git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git"
-branch = "main"
+branch = "release/v0.3"
 subdirectory = "packages/cscience-feature-ocr-tesseract"
 
 [tool.uv.sources.cscience-feature-yoloe]
 git = "ssh://git@github.com/net-cscience/cscience-py-features-core.git"
-branch = "main"
+branch = "release/v0.3"
 subdirectory = "packages/cscience-feature-yoloe"
 
 [[tool.uv.index]]
